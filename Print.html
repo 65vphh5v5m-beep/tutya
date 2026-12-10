@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТУТЯ — Печать QR-метки</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #141414;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 24px;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+}
+
+.logo {
+  color: #C9FA38;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -4px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #AAAAAA;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin: 20px auto;
+}
+
+button, select, .back {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  border-radius: 14px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button {
+  background: #C9FA38;
+  color: #141414;
+  border: none;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.secondary, select, .back {
+  background: #262626;
+  color: #C9FA38;
+  border: 1px solid #444;
+}
+
+.back {
+  text-decoration: none;
+}
+
+.note {
+  color: #AAAAAA;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+#error {
+  color: #FF7777;
+  margin: 15px 0;
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .controls {
+    display: none !important;
+  }
+
+  canvas {
+    width: 70mm;
+    height: auto;
+    border-radius: 0;
+    margin: 0 auto;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="controls">
+    <div class="logo">тутя.</div>
+
+    <div class="subtitle">
+      Даже когда меня нет рядом.
+    </div>
+
+    <h2>Моя QR-наклейка</h2>
+
+    <select id="category">
+      <option value="auto">Автомобиль</option>
+      <option value="pet">Питомец</option>
+      <option value="thing">Личные вещи</option>
+    </select>
+
+    <div id="error"></div>
+  </div>
+
+  <canvas
+    id="sticker"
+    width="1200"
+    height="1500">
+  </canvas>
+
+  <div class="controls">
+
+    <button id="download" disabled>
+      Скачать наклейку PNG
+    </button>
+
+    <button id="share" class="secondary" disabled>
+      Поделиться наклейкой
+    </button>
+
+    <button id="print" class="secondary" disabled>
+      Распечатать наклейку
+    </button>
+
+    <a id="back" class="back">
+      Открыть страницу метки
+    </a>
+
+    <div class="note">
+      ТУТЯ — связь без раскрытия номера телефона.
+      <br><br>
+      Тестовая наклейка.
+      Перед использованием проверь QR-код камерой.
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const SITE =
+  'https://65vphh5v5m-beep.github.io/tutya/';
+
+const params =
+  new URLSearchParams(window.location.search);
+
+const id = params.get('id');
+
+const category =
+  document.getElementById('category');
+
+const canvas =
+  document.getElementById('sticker');
+
+const ctx = canvas.getContext('2d');
+
+const error =
+  document.getElementById('error');
+
+const download =
+  document.getElementById('download');
+
+const share =
+  document.getElementById('share');
+
+const print =
+  document.getElementById('print');
+
+const back =
+  document.getElementById('back');
+
+const designs = {
+  auto: {
+    title: 'Мешаю проезду?',
+    subtitle: 'Связь с водителем'
+  },
+  pet: {
+    title: 'Нашли меня?',
+    subtitle: 'Связь с хозяином'
+  },
+  thing: {
+    title: 'Нашли вещь?',
+    subtitle: 'Связь с владельцем'
+  }
+};
+
+if (designs[params.get('category')]) {
+  category.value = params.get('category');
+}
+
+const validId =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const link =
+  SITE + '?id=' + encodeURIComponent(id || '');
+
+back.href = SITE;
+
+let qrImage = null;
+let ready = false;
+
+function enableButtons(value) {
+  ready = value;
+  download.disabled = !value;
+  share.disabled = !value;
+  print.disabled = !value;
+}
+
+function text(value, y, size, color, weight) {
+  ctx.fillStyle = color;
+  ctx.font = weight + ' ' + size + 'px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText(value, 600, y);
+}
+
+function draw() {
+  const design = designs[category.value];
+
+  ctx.fillStyle = '#141414';
+  ctx.fillRect(0, 0, 1200, 1500);
+
+  text('тутя.', 190, 160, '#C9FA38', '900');
+
+  text(
+    design.subtitle,
+    285,
+    54,
+    '#FFFFFF',
+    'bold'
+  );
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(200, 350, 800, 800);
+
+  if (qrImage) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(qrImage, 220, 370, 760, 760);
+  } else {
+    text('Загрузка QR...', 760, 45, '#141414', 'bold');
+  }
+
+  text(
+    design.title,
+    1250,
+    65,
+    '#FFFFFF',
+    'bold'
+  );
+
+  text(
+    'СКАНИРУЙ QR-КОД',
+    1350,
+    58,
+    '#C9FA38',
+    'bold'
+  );
+
+  text(
+    'Без раскрытия номера телефона',
+    1430,
+    37,
+    '#AAAAAA',
+    'normal'
+  );
+}
+
+function loadQR() {
+  enableButtons(false);
+
+  if (!id || !validId.test(id)) {
+    error.textContent =
+      'Нужна действительная ссылка QR-метки.';
+    canvas.style.display = 'none';
+    return;
+  }
+
+  back.href = link;
+
+  draw();
+
+  const img = new Image();
+
+  img.crossOrigin = 'anonymous';
+
+  img.onload = function() {
+    qrImage = img;
+    draw();
+    enableButtons(true);
+    error.textContent = '';
+  };
+
+  img.onerror = function() {
+    error.textContent =
+      'Не удалось загрузить QR-код. Обнови страницу.';
+  };
+
+  img.src =
+    'https://api.qrserver.com/v1/create-qr-code/' +
+    '?size=800x800&margin=40&ecc=M&data=' +
+    encodeURIComponent(link);
+}
+
+category.addEventListener('change', draw);
+
+function getBlob() {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('Ошибка создания PNG'));
+    }, 'image/png');
+  });
+}
+
+async function savePNG() {
+  if (!ready) return;
+
+  try {
+    const blob = await getBlob();
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TUTYA-' + category.value + '.png';
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  } catch (e) {
+    error.textContent =
+      'Не удалось сохранить изображение.';
+  }
+}
+
+download.addEventListener('click', savePNG);
+
+share.addEventListener('click', async () => {
+  if (!ready) return;
+
+  try {
+    const blob = await getBlob();
+
+    const file = new File(
+      [blob],
+      'TUTYA-' + category.value + '.png',
+      { type: 'image/png' }
+    );
+
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      await navigator.share({
+        title: 'Моя метка ТУТЯ',
+        files: [file]
+      });
+    } else {
+      await savePNG();
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') {
+      error.textContent =
+        'Попробуй кнопку Скачать PNG.';
+    }
+  }
+});
+
+print.addEventListener('click', () => {
+  if (ready) window.print();
+});
+
+loadQR();
+
+</script>
+
+</body>
+</html>
