@@ -4,21 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ТУТЯ — Связь с владельцем</title>
+
 <style>
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: #141414;
   color: #ffffff;
   font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
+
 main {
   max-width: 480px;
   margin: auto;
-  padding: 32px 24px;
+  padding: 28px 20px;
 }
+
 .logo {
   color: #C9FA38;
   font-size: 76px;
@@ -26,40 +30,50 @@ main {
   letter-spacing: -6px;
   text-align: center;
 }
+
 .slogan {
   color: #aaaaaa;
   text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
+
 .card {
   background: #262626;
   border: 1px solid #333333;
-  border-radius: 22px;
-  padding: 24px;
+  border-radius: 24px;
+  padding: 22px;
 }
+
+.icon {
+  font-size: 52px;
+  text-align: center;
+}
+
 h1 {
-  font-size: 27px;
-  margin-top: 12px;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 16px 0 12px;
+  text-align: center;
 }
+
 p {
   color: #aaaaaa;
   line-height: 1.6;
+  font-size: 15px;
 }
-.icon {
-  font-size: 48px;
+
+.description {
   text-align: center;
 }
-textarea {
-  width: 100%;
-  min-height: 130px;
-  background: #191919;
-  color: white;
-  border: 1px solid #444444;
-  border-radius: 14px;
-  padding: 16px;
-  font-size: 16px;
-  resize: vertical;
+
+.label {
+  color: #aaaaaa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 24px 0 12px;
 }
+
 button {
   width: 100%;
   border: 0;
@@ -71,87 +85,263 @@ button {
   font-size: 16px;
   font-weight: 800;
   cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation;
 }
+
 button:disabled {
   opacity: 0.45;
+  cursor: default;
 }
+
 .quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   background: #333333;
-  color: #C9FA38;
+  color: #ffffff;
   border: 1px solid #444444;
-  padding: 13px;
-  margin-top: 8px;
+  padding: 16px;
+  margin-top: 9px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
 }
+
+.quick.selected {
+  background: #303822;
+  color: #C9FA38;
+  border-color: #C9FA38;
+}
+
+.quick-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.quick-text {
+  flex: 1;
+}
+
+.quick-check {
+  color: #C9FA38;
+  font-size: 18px;
+  opacity: 0;
+}
+
+.quick.selected .quick-check {
+  opacity: 1;
+}
+
+textarea {
+  width: 100%;
+  min-height: 115px;
+  background: #191919;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 16px;
+  font-family: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #C9FA38;
+}
+
+.counter {
+  color: #888888;
+  text-align: right;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
 .status {
   color: #C9FA38;
   text-align: center;
   margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
 }
+
+.status.error {
+  color: #FF8888;
+}
+
 .privacy {
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   color: #aaaaaa;
+  margin-top: 24px;
+  line-height: 1.6;
 }
+
+.success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #C9FA38;
+  color: #141414;
+  font-size: 48px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.success h2 {
+  color: #C9FA38;
+  font-size: 25px;
+}
+
+.success-message {
+  background: #191919;
+  border: 1px solid #444444;
+  border-radius: 14px;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 20px 0;
+}
+
+.thanks {
+  color: #C9FA38;
+  font-weight: 700;
+}
+
 footer {
   text-align: center;
   color: #777777;
   font-size: 12px;
-  margin-top: 32px;
+  line-height: 1.8;
+  margin-top: 28px;
+}
+
+[hidden] {
+  display: none !important;
 }
 </style>
 </head>
+
 <body>
 
 <main>
+
   <div class="logo">тутя.</div>
+
   <div class="slogan">
     Даже когда меня нет рядом.
   </div>
 
   <div class="card">
-    <div class="icon" id="icon">◎</div>
 
-    <h1 id="title">Связь с владельцем</h1>
+    <div id="intro">
 
-    <p id="description">
-      Отправьте сообщение владельцу метки.
-      Регистрация не требуется.
-    </p>
+      <div class="icon" id="icon">◎</div>
 
-    <div id="form" hidden>
+      <h1 id="title">
+        Связь с владельцем
+      </h1>
+
+      <p class="description" id="description">
+        Отправьте сообщение владельцу метки.
+        Регистрация не требуется.
+      </p>
+
+    </div>
+
+    <form id="form" hidden>
+
+      <div class="label">
+        БЫСТРОЕ СООБЩЕНИЕ
+      </div>
+
       <div id="quick"></div>
 
-      <p>Ваше сообщение</p>
+      <label class="label" for="message"
+        style="display:block">
+        ВАШЕ СООБЩЕНИЕ
+      </label>
 
       <textarea
         id="message"
         maxlength="500"
-        placeholder="Напишите сообщение..."
+        placeholder="Выберите готовый вариант или напишите своё сообщение..."
       ></textarea>
 
-      <button id="send">
+      <div class="counter" id="counter">
+        0 / 500
+      </div>
+
+      <button id="send" type="submit" disabled>
         Отправить сообщение
       </button>
-    </div>
 
-    <div class="status" id="status">
+    </form>
+
+    <div class="status" id="status"
+      role="status" aria-live="polite">
       Загрузка...
     </div>
 
-    <p class="privacy">
-      🔒 Ваш номер телефона и номер
-      владельца не раскрываются.
+    <div class="success" id="success" hidden>
+
+      <div class="success-icon">✓</div>
+
+      <h2>Сообщение отправлено!</h2>
+
+      <p>
+        Ваше сообщение передано
+        владельцу QR-метки.
+      </p>
+
+      <div class="success-message"
+        id="sentMessage"></div>
+
+      <p class="thanks">
+        Спасибо, что не прошли мимо!
+      </p>
+
+      <p>
+        Вы можете закрыть эту страницу.
+      </p>
+
+    </div>
+
+    <p class="privacy" id="privacy">
+      🔒 Для отправки сообщения не нужно
+      указывать номер телефона или регистрироваться.
+      Не добавляйте личные данные, если не хотите
+      раскрывать их владельцу.
     </p>
+
   </div>
 
   <footer>
     ТУТЯ · Умные QR-метки
-    <br><br>
+    <br>
     Сделано для связи между людьми.
+    <br><br>
+    Версия 0.17
   </footer>
+
 </main>
 
 <script>
+
 const URL_API =
   'https://ojkepjwkuetawozewaoh.supabase.co';
 
@@ -161,155 +351,563 @@ const KEY =
 const tagId =
   new URLSearchParams(location.search).get('id');
 
-const status = document.getElementById('status');
-const form = document.getElementById('form');
-const message = document.getElementById('message');
-const send = document.getElementById('send');
+const statusBox =
+  document.getElementById('status');
+
+const form =
+  document.getElementById('form');
+
+const message =
+  document.getElementById('message');
+
+const send =
+  document.getElementById('send');
+
+const counter =
+  document.getElementById('counter');
+
+const quick =
+  document.getElementById('quick');
+
+let sending = false;
+let sent = false;
+let ready = false;
 
 const categories = {
+
   auto: {
+
     icon: '🚘',
+
     title: 'Связь с водителем',
+
+    description:
+      'Хотите сообщить что-то владельцу автомобиля? Выберите причину обращения.',
+
     quick: [
-      'Ваш автомобиль мешает проезду',
-      'У вас открыто окно',
-      'С вашим автомобилем что-то случилось'
+
+      {
+        icon: '🚘',
+        text: 'Ваш автомобиль мешает проезду.'
+      },
+
+      {
+        icon: '💡',
+        text: 'Вы забыли выключить фары.'
+      },
+
+      {
+        icon: '🪟',
+        text: 'У вас открыто окно.'
+      },
+
+      {
+        icon: '⚠️',
+        text: 'Ваш автомобиль повреждён.'
+      },
+
+      {
+        icon: '🔔',
+        text: 'Сработала сигнализация вашего автомобиля.'
+      },
+
+      {
+        icon: '🚪',
+        text: 'У вашего автомобиля открыта дверь.'
+      }
+
     ]
+
   },
+
   pet: {
+
     icon: '🐾',
+
     title: 'Связь с хозяином питомца',
+
+    description:
+      'Помогите питомцу вернуться домой. Отправьте сообщение его хозяину.',
+
     quick: [
-      'Я нашёл вашего питомца',
-      'Вашему питомцу нужна помощь'
+
+      {
+        icon: '🐾',
+        text: 'Я нашёл вашего питомца.'
+      },
+
+      {
+        icon: '📍',
+        text: 'Я видел вашего потерявшегося питомца.'
+      },
+
+      {
+        icon: '❤️',
+        text: 'Вашему питомцу нужна помощь.'
+      },
+
+      {
+        icon: '🏠',
+        text: 'Ваш питомец сейчас в безопасном месте.'
+      }
+
     ]
+
   },
+
   thing: {
+
     icon: '🔑',
+
     title: 'Связь с владельцем вещи',
+
+    description:
+      'Нашли чужую вещь? Помогите вернуть её владельцу.',
+
     quick: [
-      'Я нашёл вашу вещь',
-      'Хочу вернуть вашу вещь'
+
+      {
+        icon: '🔑',
+        text: 'Я нашёл вашу вещь.'
+      },
+
+      {
+        icon: '🎒',
+        text: 'Вы забыли свою вещь.'
+      },
+
+      {
+        icon: '🤝',
+        text: 'Хочу вернуть вашу вещь.'
+      },
+
+      {
+        icon: '📍',
+        text: 'Ваша вещь находится в безопасном месте.'
+      }
+
     ]
+
   }
+
 };
 
+function showStatus(text, error = false) {
+
+  statusBox.textContent = text;
+
+  statusBox.classList.toggle(
+    'error',
+    error
+  );
+
+  statusBox.hidden = !text;
+
+}
+
+function updateMessage() {
+
+  counter.textContent =
+    message.value.length + ' / 500';
+
+  send.disabled =
+    !ready ||
+    sending ||
+    sent ||
+    !message.value.trim() ||
+    message.value.length > 500;
+
+  quick.querySelectorAll('.quick')
+    .forEach(button => {
+
+      const selected =
+        button.dataset.message ===
+        message.value.trim();
+
+      button.classList.toggle(
+        'selected',
+        selected
+      );
+
+      button.setAttribute(
+        'aria-pressed',
+        String(selected)
+      );
+
+    });
+
+}
+
+function lockForm(locked) {
+
+  message.disabled = locked;
+
+  quick.querySelectorAll('button')
+    .forEach(button => {
+
+      button.disabled = locked;
+
+    });
+
+  updateMessage();
+
+}
+
+function createQuickButton(item) {
+
+  const button =
+    document.createElement('button');
+
+  button.type = 'button';
+
+  button.className = 'quick';
+
+  button.dataset.message = item.text;
+
+  button.setAttribute(
+    'aria-pressed',
+    'false'
+  );
+
+  const icon =
+    document.createElement('span');
+
+  icon.className = 'quick-icon';
+  icon.textContent = item.icon;
+
+  const text =
+    document.createElement('span');
+
+  text.className = 'quick-text';
+  text.textContent = item.text;
+
+  const check =
+    document.createElement('span');
+
+  check.className = 'quick-check';
+  check.textContent = '✓';
+
+  button.appendChild(icon);
+  button.appendChild(text);
+  button.appendChild(check);
+
+  button.onclick = () => {
+
+    if (sending || sent) return;
+
+    message.value = item.text;
+
+    showStatus('');
+
+    updateMessage();
+
+  };
+
+  quick.appendChild(button);
+
+}
+
+function createCustomButton() {
+
+  const button =
+    document.createElement('button');
+
+  button.type = 'button';
+
+  button.className = 'quick';
+
+  button.textContent =
+    '✏️ Написать своё сообщение';
+
+  button.onclick = () => {
+
+    if (sending || sent) return;
+
+    message.value = '';
+
+    showStatus('');
+
+    updateMessage();
+
+    message.focus();
+
+  };
+
+  quick.appendChild(button);
+
+}
+
 async function rpc(name, data) {
+
   const response = await fetch(
+
     URL_API + '/rest/v1/rpc/' + name,
+
     {
+
       method: 'POST',
+
       headers: {
+
         apikey: KEY,
+
         'Content-Type': 'application/json'
+
       },
+
       body: JSON.stringify(data)
+
     }
+
   );
 
   if (!response.ok) {
-    throw new Error('Ошибка соединения');
+
+    throw new Error(
+      'Ошибка сервера: ' + response.status
+    );
+
   }
 
   return await response.json();
+
 }
 
 async function init() {
+
   if (!tagId) {
-    status.textContent =
-      'Отсканируйте QR-метку ТУТЯ для связи с владельцем.';
+
+    showStatus(
+      'Отсканируйте QR-метку ТУТЯ для связи с владельцем.'
+    );
+
     return;
+
   }
 
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tagId)) {
-    status.textContent = 'Некорректная метка.';
+  const uuidPattern =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  if (!uuidPattern.test(tagId)) {
+
+    showStatus(
+      'Некорректная QR-метка.',
+      true
+    );
+
     return;
+
   }
 
   try {
-    const data = await rpc('get_public_tag', {
-      p_tag_id: tagId
-    });
+
+    const data = await rpc(
+
+      'get_public_tag',
+
+      {
+        p_tag_id: tagId
+      }
+
+    );
 
     const tag = Array.isArray(data)
       ? data[0]
       : data;
 
-    if (!tag) {
-      status.textContent =
-        'Метка не найдена или отключена.';
+    if (!tag || !tag.id) {
+
+      showStatus(
+        'Метка не найдена или отключена.',
+        true
+      );
+
       return;
+
     }
 
     const category =
-      categories[tag.category] || categories.thing;
+      Object.prototype.hasOwnProperty.call(
+        categories,
+        tag.category
+      )
+        ? categories[tag.category]
+        : categories.thing;
 
-    document.getElementById('icon').textContent =
-      category.icon;
+    document.getElementById('icon')
+      .textContent = category.icon;
 
-    document.getElementById('title').textContent =
-      category.title;
+    document.getElementById('title')
+      .textContent = category.title;
 
-    category.quick.forEach(text => {
-      const button = document.createElement('button');
-      button.className = 'quick';
-      button.textContent = text;
+    document.getElementById('description')
+      .textContent = category.description;
 
-      button.onclick = () => {
-        message.value = text;
-      };
+    quick.textContent = '';
 
-      document.getElementById('quick')
-        .appendChild(button);
-    });
+    category.quick.forEach(
+      createQuickButton
+    );
 
-    status.textContent = '';
+    createCustomButton();
+
+    ready = true;
+
     form.hidden = false;
 
-    rpc('register_scan', {
-      p_tag_id: tagId
-    }).catch(() => {});
+    showStatus('');
 
-  } catch (e) {
-    status.textContent =
-      'Не удалось загрузить метку. Попробуйте позже.';
+    updateMessage();
+
+    rpc(
+
+      'register_scan',
+
+      {
+        p_tag_id: tagId
+      }
+
+    ).catch(() => {});
+
+  } catch (error) {
+
+    showStatus(
+      'Не удалось загрузить метку. Попробуйте позже.',
+      true
+    );
+
   }
+
 }
 
-send.onclick = async () => {
-  const text = message.value.trim();
+message.addEventListener(
+  'input',
+  () => {
 
-  if (!text) {
-    status.textContent = 'Напишите сообщение.';
-    return;
+    showStatus('');
+
+    updateMessage();
+
   }
+);
 
-  send.disabled = true;
-  status.textContent = 'Отправляем...';
+form.addEventListener(
+  'submit',
+  async event => {
 
-  try {
-    const result = await rpc('send_tag_message', {
-      p_tag_id: tagId,
-      p_message: text
-    });
+    event.preventDefault();
 
-    if (result !== true) {
-      throw new Error('Сообщение не отправлено');
+    if (!ready || sending || sent) {
+      return;
     }
 
-    form.hidden = true;
+    const text = message.value.trim();
 
-    status.textContent =
-      '✓ Сообщение отправлено владельцу! Спасибо.';
+    if (!text) {
 
-  } catch (e) {
-    status.textContent =
-      'Не удалось отправить. Попробуйте ещё раз.';
-    send.disabled = false;
+      showStatus(
+        'Напишите сообщение.',
+        true
+      );
+
+      return;
+
+    }
+
+    if (text.length > 500) {
+
+      showStatus(
+        'Максимум 500 символов.',
+        true
+      );
+
+      return;
+
+    }
+
+    sending = true;
+
+    lockForm(true);
+
+    send.textContent =
+      'Отправляем...';
+
+    showStatus('');
+
+    try {
+
+      const result = await rpc(
+
+        'send_tag_message',
+
+        {
+
+          p_tag_id: tagId,
+
+          p_message: text
+
+        }
+
+      );
+
+      if (result !== true) {
+
+        showStatus(
+          'Сообщение не отправлено. Возможно, метка отключена или сработала защита от спама. Попробуйте позже.',
+          true
+        );
+
+        return;
+
+      }
+
+      sent = true;
+
+      form.hidden = true;
+
+      document.getElementById('intro')
+        .hidden = true;
+
+      document.getElementById('privacy')
+        .hidden = true;
+
+      document.getElementById('sentMessage')
+        .textContent = text;
+
+      document.getElementById('success')
+        .hidden = false;
+
+      showStatus('');
+
+      window.scrollTo(0, 0);
+
+    } catch (error) {
+
+      showStatus(
+        'Не удалось подтвердить отправку. Проверьте соединение и попробуйте позже.',
+        true
+      );
+
+    } finally {
+
+      sending = false;
+
+      if (!sent) {
+
+        lockForm(false);
+
+        send.textContent =
+          'Отправить сообщение';
+
+      }
+
+    }
+
   }
-};
+);
 
 init();
+
 </script>
 
 </body>
